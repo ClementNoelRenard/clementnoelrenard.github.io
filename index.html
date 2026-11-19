@@ -1,144 +1,424 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Clément Noël</title>
-    <link rel="icon" type="image/png" href="./images/LOGO.png">
-
-    <!-- Feuille de style commune à toutes les pages -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Thème sombre, adapté au fond d'écran -->
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Clément Noël">
+  <meta name="description" content="Clément Noël — automaticien, étudiant en Master Génie Industriel. Rapports de stage, projets et documents.">
+  <title>Clément Noël — automatisme &amp; informatique industrielle</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<main class="contenu-principal">
 
-    <!-- ========== NAVIGATION ========== -->
-    <nav class="navigation">
-        <a class="lien" href="index.html" aria-current="page">Accueil</a>
-        <a class="lien" href="archive.html">Documents</a>
-        <a class="lien" href="mailto:clementnoelrenard2001@ik.me">Contact</a>
+<!--
+  =====================================================================
+  MODE D'EMPLOI (site 100 % HTML + CSS, sans JavaScript)
+  =====================================================================
+
+  AJOUTER UN DOCUMENT
+    1. Copier un bloc <article class="article ..."> ... </article>
+       de la liste « DOCUMENTS » plus bas.
+    2. Le coller à sa place chronologique (du plus récent au plus ancien).
+    3. Modifier le texte, les liens PDF (dossier pdfs/) et les deux
+       classes du bloc :
+         - la catégorie : cat-stages, cat-projets, cat-sae ou cat-competences
+         - l'année     : annee-2026, annee-2025, ... ou annee-non-date
+    4. Mettre à jour les compteurs entre parenthèses dans la barre
+       latérale (catégories et archives).
+
+  AJOUTER UNE NOUVELLE ANNÉE (ex. 2027)
+    1. Barre latérale > archives : ajouter la ligne
+         <li><a href="#annee-2027">2027</a> (1)</li>
+    2. Bandeaux de filtre : copier un bandeau annee-... et le renommer.
+    3. style.css, section « FILTRES » : ajouter la ligne
+         body:has(#annee-2027:target) .article:not(.annee-2027),
+    (Même principe pour une nouvelle catégorie, avec cat-...)
+
+  COMMENT ÇA MARCHE
+    Cliquer sur « 2025 » ajoute #annee-2025 à l'adresse de la page.
+    Le CSS voit cette ancre et masque les documents qui n'ont pas la
+    classe annee-2025. Même chose pour les catégories, « à propos »
+    et « ressources ». « lire la suite... » utilise la balise <details>.
+  =====================================================================
+-->
+
+  <!-- ===== EN-TÊTE : nom du site + navigation ===== -->
+  <header class="entete">
+    <a class="nom-site" href="#documents">clément noël</a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#documents" class="nav-documents">documents</a></li>
+        <li><a href="#a-propos" class="nav-a-propos">à propos</a></li>
+        <li><a href="#ressources" class="nav-ressources">ressources</a></li>
+        <li><a href="pdfs/clementnoel_CV_reseau.pdf">cv</a></li>
+      </ul>
     </nav>
+  </header>
 
-    <!-- ========== EN-TÊTE : présentation ========== -->
-    <header class="en-tete">
-        <h1 class="titre-principal">Clément Noël</h1>
+  <div class="mise-en-page">
 
-        <!-- Photo de profil (à droite du texte sur grand écran, sous le nom sinon) -->
-        <img class="photo-profil" src="./images/MOI3.jpg" alt="Photo de Clément Noël">
+    <main class="contenu">
 
-        <!-- Ancienne version de la présentation
-        <p class="texte texte--justifie">
-            Je suis spécialisé dans les domaines de la conception et de l'informatique industrielles. Grâce à mes expériences professionnelles et à mes diplômes (BUT GEII parcours AII et BTS CRSA),
-        </p>
+      <!-- =============================================================
+           PAGE « À PROPOS » (visible seulement quand l'adresse finit par #a-propos)
+           ============================================================= -->
+      <section id="a-propos" class="vue-page page-document">
+        <h1 class="titre-article">À propos</h1>
 
-        <p class="texte texte--justifie">
-            En recherche d'une alternance 2026-2029 en lien avec pour mon cursus d'ingénieur industriel ESTIA à Bidart.
-        </p>
-
-        <p class="texte texte--justifie">
-            je suis capable d'appréhender l'ensemble des métiers impliqués dans un même projet. Mon domaine d'expertise principal reste l'automatisme.
-        </p>
-
-        <p class="texte texte--justifie">
-            Pendant mon temps libre, je pratique la conception mécanique et l'impression 3D FDM.
-        </p>
-        -->
-
-        <p class="texte texte--justifie">
-            Actuellement étudiant à l'INSSET (Université de Picardie Jules Verne) en Master Génie Industriel, option Conception Électronique, je suis spécialisé dans les domaines de la conception et de l'informatique industrielles. Grâce à mes expériences professionnelles et à mes diplômes (BUT GEII parcours AII et BTS CRSA), je suis capable d'appréhender l'ensemble des métiers impliqués dans un même projet. Mon domaine d'expertise principal reste l'automatisme.
-        </p>
-
-        <p class="texte texte--justifie">
-            Pendant mon temps libre, je pratique la conception mécanique et l'impression 3D FDM.
-        </p>
-
-        <p class="texte texte--justifie">
-            J'hésite encore entre deux voies : m'investir dans la recherche et l'enseignement en entreprenant un doctorat, ou devenir Officier dans l'Armée de Terre (génie électrique).
-        </p>
-
-        <p class="texte texte--justifie">
-            Dans les deux cas, mon but est de servir mon pays ! ^^
-        </p>
-
-        <p class="texte">
-            <a class="lien" href="./pdfs/clementnoel_CV_reseau.pdf">Télécharger mon CV (PDF)</a>
-        </p>
-    </header>
-
-    <!-- ========== SECTION : à propos ========== -->
-    <section class="section">
-        <h2 class="titre-section">À propos</h2>
-
-        <p class="texte texte--justifie">
-            Double-Diplomée dans des cursurs à forte valeurs ajouée des dommaines industriels, je nourris une envie d'apprentissage sur tout ce qui
-            touche de prés ou de loin à ces domaines de competences
-            Mes domaines de competences sont génerale, automatisme, electricitée, informatique industriel, electronique ou conception 3D, je reste avant tout un autotmaticien qui ce doit de pouvoir communiqué de façon fluide avec tout les domaines qui viennent à dialogée avec mon metier.
-        </p>
-
-        <p class="texte texte--justifie">
-            Mon approche est simple : apprendre et faire apprendre, l'information est mieux traitée quand ont est plusieurs sur le sujet.
-        </p>
-
-        <p class="texte texte--justifie">
-            Curieux et rigoureux, j'approfondis mes competences en realisant de la veille technologique et en pratiquant sur des projet open sources qui me depasse.
-        </p>
-    </section>
-
-    <!-- ========== SECTION : parcours et projets ========== -->
-    <section class="section">
-        <h2 class="titre-section">Parcours et projets</h2>
-
-        <p class="texte">
-            Retrouvez mes expériences professionnelles, stages, projets académiques et compétences.
-        </p>
-
-        <p class="texte">
-            <a class="lien" href="archive.html">Consulter les documents →</a>
-        </p>
-    </section>
-
-    <!-- ========== SECTION : centres d'intérêt (masquée) ==========
-    <section class="section">
-        <h2 class="titre-section">Centres d'intérêt</h2>
-
-        <p class="texte texte--justifie">
-            Je realise durant mon temp perdu de la conceptions et de l'impression 3D ou sur un coup de tëte, je part en trail en solitaire dans nos belles montagne pyréenne
-            Quand il est trop tard pour allumer l'imprimante (ou pour prendre un billet de train ^^ ) j'optimise mes reseaux sur factorio !
-        </p>
-
-        <p class="texte">
-            <a class="lien" href="loisir.html">Consulter les documents →</a>
-        </p>
-    </section>
-    -->
-
-    <!-- ========== SECTION : ressources et liens ========== -->
-    <section class="section">
-        <h2 class="titre-section">Ressources &amp; liens</h2>
-
-        <div class="liste-liens">
-            <a class="lien" href="https://european-alternatives.eu/alternatives-to" target="_blank" rel="noopener">🔗 Logiciels alternatifs (EU)</a>
-            <a class="lien" href="https://distrowatch.com/" target="_blank" rel="noopener">🐧 Distributions Linux</a>
-            <a class="lien" href="https://codeberg.org/ClementNoelRenard" target="_blank" rel="noopener">🏔️ Dépôt Codeberg</a>
-            <a class="lien" href="https://github.com/ClementNoelRenard" target="_blank" rel="noopener">🪦 GitHub</a>
+        <div class="a-propos-haut">
+          <div class="a-propos-texte texte-justifie">
+            <p>Je suis étudiant en Master Génie Industriel, option Conception Électronique, à l'INSSET
+            (Université de Picardie Jules Verne). Je suis titulaire d'un BUT GEII parcours AII et d'un BTS CRSA.</p>
+            <p>Mes domaines sont la conception et l'informatique industrielles ; mon expertise principale est
+            l'automatisme. Sur mon temps libre, je fais de la conception mécanique et de l'impression 3D FDM.</p>
+          </div>
+          <!-- Photo : garde son rapport d'aspect d'origine -->
+          <img class="photo-profil" src="images/MOI3.jpg" alt="Photo de Clément Noël">
         </div>
-    </section>
 
-    <!-- ========== SECTION : contact ========== -->
-    <section class="section">
-        <h2 class="titre-section">Contact</h2>
+        <h2 class="sous-titre">Profil</h2>
+        <div class="texte-justifie">
+          <p>Double diplômé dans des filières à forte valeur ajoutée des domaines industriels, j'ai des
+          compétences en généralités, automatisme, électricité, informatique industrielle, électronique et
+          conception 3D. Je me considère avant tout comme automaticien, capable de communiquer avec les autres
+          métiers qui interviennent sur mes projets.</p>
+          <p>Ma démarche : apprendre et faire apprendre, en travaillant à plusieurs sur un même sujet.
+          J'approfondis mes compétences par la veille technologique et la participation à des projets open source.</p>
+        </div>
 
-        <p class="texte">
-            <a class="lien" href="mailto:clementnoelrenard2001@ik.me">clementnoelrenard2001@ik.me</a>
+        <h2 class="sous-titre">Projet professionnel</h2>
+        <p class="texte-justifie">Encore indécis entre un doctorat, pour la recherche et l'enseignement, et une
+        carrière d'officier dans l'Armée de Terre (génie électrique). Dans les deux cas, l'objectif est le même :
+        servir mon pays.</p>
+
+        <div class="encart">
+          <p><strong>CV :</strong> <a href="pdfs/clementnoel_CV_reseau.pdf">télécharger le CV (pdf)</a></p>
+          <p><strong>Contact :</strong> <a href="mailto:clementnoelrenard2001@ik.me">clementnoelrenard2001@ik.me</a></p>
+        </div>
+
+        <a class="retour" href="#documents">← retour aux documents</a>
+      </section>
+
+
+      <!-- =============================================================
+           PAGE « RESSOURCES » (visible seulement avec #ressources)
+           ============================================================= -->
+      <section id="ressources" class="vue-page page-document">
+        <h1 class="titre-article">Ressources</h1>
+        <p class="texte-justifie">Mes dépôts de code et quelques liens que j'utilise souvent.</p>
+
+        <ul class="liste-ressources">
+          <li>
+            <a href="https://codeberg.org/ClementNoelRenard">Codeberg — ClementNoelRenard</a>
+            <span class="description-ressource">Mes dépôts sur Codeberg.</span>
+          </li>
+          <li>
+            <a href="https://github.com/ClementNoelRenard">GitHub — ClementNoelRenard</a>
+            <span class="description-ressource">Mes dépôts sur GitHub.</span>
+          </li>
+          <li>
+            <a href="https://european-alternatives.eu/alternatives-to">European Alternatives</a>
+            <span class="description-ressource">Alternatives européennes aux logiciels et services courants.</span>
+          </li>
+          <li>
+            <a href="https://distrowatch.com/">DistroWatch</a>
+            <span class="description-ressource">Annuaire et actualité des distributions Linux.</span>
+          </li>
+        </ul>
+
+        <a class="retour" href="#documents">← retour aux documents</a>
+      </section>
+
+
+      <!-- =============================================================
+           LISTE DES DOCUMENTS (affichée par défaut)
+           ============================================================= -->
+      <section id="documents" class="flux">
+
+        <!-- ----- Bandeaux de filtre : un seul s'affiche, selon l'ancre de l'adresse ----- -->
+        <p id="cat-stages" class="bandeau-filtre">catégorie : stages &amp; expériences · <a href="#documents">tout afficher</a></p>
+        <p id="cat-projets" class="bandeau-filtre">catégorie : projets &amp; réalisations · <a href="#documents">tout afficher</a></p>
+        <p id="cat-sae" class="bandeau-filtre">catégorie : sae but geii · <a href="#documents">tout afficher</a></p>
+        <p id="cat-competences" class="bandeau-filtre">catégorie : compétences but geii · <a href="#documents">tout afficher</a></p>
+        <p id="annee-2026" class="bandeau-filtre">archives : 2026 · <a href="#documents">tout afficher</a></p>
+        <p id="annee-2025" class="bandeau-filtre">archives : 2025 · <a href="#documents">tout afficher</a></p>
+        <p id="annee-2024" class="bandeau-filtre">archives : 2024 · <a href="#documents">tout afficher</a></p>
+        <p id="annee-2023" class="bandeau-filtre">archives : 2023 · <a href="#documents">tout afficher</a></p>
+        <p id="annee-2022" class="bandeau-filtre">archives : 2022 · <a href="#documents">tout afficher</a></p>
+        <p id="annee-non-date" class="bandeau-filtre">archives : non daté · <a href="#documents">tout afficher</a></p>
+
+
+        <!-- ===== 2026 ===== -->
+
+        <article class="article cat-stages annee-2026">
+          <h1 class="titre-article">Compte rendu d'alternance 2026 — INEO Aquitaine</h1>
+          <p class="extrait">Rétrofit d'une baie de test informatique obsolète, avec obligation de non-régression par rapport à l'installation d'origine.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Réalisations</h2>
+            <ul class="liste-taches">
+              <li>Mise à jour des programmes Siemens sous TIA Portal</li>
+              <li>Correction d'erreurs de câblage</li>
+              <li>Configuration de passerelles Moxa</li>
+              <li>Restauration de la supervision Ignition et de sa base MySQL</li>
+              <li>Validation par comparaison des journaux de test</li>
+            </ul>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/CN_R_2026.pdf">Compte rendu</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/CN_P_2026.pdf">Support de rapport</a><span class="format">pdf</span></li>
+            </ul>
+            <p class="etiquettes">étiquettes : siemens · tia portal · supervision · réseau</p>
+          </details>
+          <p class="horodatage"><a href="#annee-2026">2026</a> · <a href="#cat-stages">stages &amp; expériences</a> · 2 pdf</p>
+        </article>
+
+
+        <!-- ===== 2025 ===== -->
+
+        <article class="article cat-stages annee-2025">
+          <h1 class="titre-article">Support rapport de stage 2025 — INEO Aquitaine</h1>
+          <p class="extrait">Remplacement d'IHM Magelis obsolètes par des écrans Harmony.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Réalisations</h2>
+            <ul class="liste-taches">
+              <li>Analyse des anciennes interfaces et recueil des besoins</li>
+              <li>Conception sous EcoStruxure Operator Terminal Expert</li>
+              <li>Portage des variables et gestion des alarmes par script</li>
+              <li>Simulation sur platine de test</li>
+            </ul>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/CN_R_2024.pdf">Compte rendu</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/CN_P_2024.pdf">Support de rapport</a><span class="format">pdf</span></li>
+            </ul>
+            <p class="etiquettes">étiquettes : ihm · schneider · supervision</p>
+          </details>
+          <p class="horodatage"><a href="#annee-2025">2025</a> · <a href="#cat-stages">stages &amp; expériences</a> · 2 pdf</p>
+        </article>
+
+        <article class="article cat-projets annee-2025">
+          <h1 class="titre-article">PTUT — Cave à vin</h1>
+          <p class="extrait">Régulation d'une enceinte climatique : température stabilisée jusqu'à 5 °C et humidité à 70 %, consignes réglables depuis l'automate Siemens.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Réalisations</h2>
+            <ul class="liste-taches">
+              <li>Mise à jour du programme sous TIA Portal</li>
+              <li>Régulation PID</li>
+              <li>Ajout de deux sondes PT1000</li>
+              <li>Remplacement de l'étage de puissance à MOSFET</li>
+              <li>Transfert de la platine dans une nouvelle armoire</li>
+            </ul>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/cave_a_vin.pdf">Dossier</a><span class="format">pdf</span></li>
+            </ul>
+            <p class="etiquettes">étiquettes : siemens · tia portal · régulation · électronique</p>
+          </details>
+          <p class="horodatage"><a href="#annee-2025">2025</a> · <a href="#cat-projets">projets &amp; réalisations</a> · 1 pdf</p>
+        </article>
+
+        <article class="article cat-sae annee-2025">
+          <h1 class="titre-article">SAE S4 — MUGOCHAUD</h1>
+          <p class="extrait">Système qui chauffe un mug et maintient sa température de consigne, de la conception jusqu'à la procédure de maintenance.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Réalisations</h2>
+            <ul class="liste-taches">
+              <li>Dossier de conception et Grafcet</li>
+              <li>Câblage d'armoire et programmation Siemens en LADDER</li>
+              <li>Tests et rédaction de la procédure de maintenance</li>
+            </ul>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/SAE_S4.pdf">Rapport</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/C4_DDDC.pdf">Dossier de conception</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/C4_DDF.pdf">Dossier de fabrication</a><span class="format">pdf</span></li>
+            </ul>
+            <p class="etiquettes">étiquettes : siemens · ladder · grafcet · maintenance</p>
+          </details>
+          <p class="horodatage"><a href="#annee-2025">2025</a> · <a href="#cat-sae">sae but geii</a> · 3 pdf</p>
+        </article>
+
+
+        <!-- ===== 2024 ===== -->
+
+        <article class="article cat-stages annee-2024">
+          <h1 class="titre-article">Support rapport de stage 2024 — ISP Aquitaine</h1>
+          <p class="extrait">Supervision de type SCADA reliant un automate Siemens à Excel via OPC UA, et participation à l'intégration d'une cellule robotique ABB.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Réalisations</h2>
+            <ul class="liste-taches">
+              <li>Configuration du serveur OPC UA (réseau, authentification)</li>
+              <li>Interface de supervision en VBA</li>
+              <li>Aménagement d'une platine de test</li>
+              <li>Intégration de la cellule robotique ABB</li>
+            </ul>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/CN_P_2023.pdf">Support de rapport</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/CN_R_2023.pdf">Compte rendu</a><span class="format">pdf</span></li>
+            </ul>
+            <p class="etiquettes">étiquettes : siemens · opc ua · supervision · robotique</p>
+          </details>
+          <p class="horodatage"><a href="#annee-2024">2024</a> · <a href="#cat-stages">stages &amp; expériences</a> · 2 pdf</p>
+        </article>
+
+
+        <!-- ===== 2023 ===== -->
+
+        <article class="article cat-projets annee-2023">
+          <h1 class="titre-article">Projet BTS CRSA — Support de rapport 2023</h1>
+          <p class="extrait">Restauration complète d'une machine de découpe de bois, jusqu'à sa remise en production.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Réalisations</h2>
+            <ul class="liste-taches">
+              <li>Gestion de projet : électricité, mécanique, pneumatique, programmation</li>
+              <li>Mise aux normes de la machine</li>
+            </ul>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/CN_P_CRSA.pdf">Support de rapport</a><span class="format">pdf</span></li>
+            </ul>
+            <p class="etiquettes">étiquettes : électricité · mécanique · pneumatique</p>
+          </details>
+          <p class="horodatage"><a href="#annee-2023">2023</a> · <a href="#cat-projets">projets &amp; réalisations</a> · 1 pdf</p>
+        </article>
+
+        <article class="article cat-sae annee-2023">
+          <h1 class="titre-article">SAE S3 — Robot SUMO</h1>
+          <p class="extrait">Conception d'un robot autonome mini-sumo pour un tournoi national.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Réalisations</h2>
+            <ul class="liste-taches">
+              <li>Choix et implantation des capteurs de détection (VL53L0X)</li>
+              <li>Schémas électriques</li>
+              <li>Code des capteurs</li>
+            </ul>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/RMS_CDC_v4.1.pdf">Cahier des charges</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/Groupe43_RMS_DDC.pdf">Dossier de conception détaillée</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/RMS_DDF_EQ43.pdf">Dossier de fabrication</a><span class="format">pdf</span></li>
+            </ul>
+            <p class="etiquettes">étiquettes : électronique · capteurs · robotique</p>
+          </details>
+          <p class="horodatage"><a href="#annee-2023">2023</a> · <a href="#cat-sae">sae but geii</a> · 3 pdf</p>
+        </article>
+
+
+        <!-- ===== 2022 ===== -->
+
+        <article class="article cat-stages annee-2022">
+          <h1 class="titre-article">Support rapport de stage 2022 — Lacose Emballage</h1>
+          <p class="extrait">Support de rapport du stage effectué chez Lacose Emballage.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/CN_P_lacosse.pdf">Support de rapport</a><span class="format">pdf</span></li>
+            </ul>
+          </details>
+          <p class="horodatage"><a href="#annee-2022">2022</a> · <a href="#cat-stages">stages &amp; expériences</a> · 1 pdf</p>
+        </article>
+
+
+        <!-- ===== NON DATÉS ===== -->
+
+        <article class="article cat-projets annee-non-date">
+          <h1 class="titre-article">PTUT — SSL, Antenne LoRa</h1>
+          <p class="extrait">Étude d'une liaison radio entre un émetteur et un récepteur à base de modules NRF24L01.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Réalisations</h2>
+            <ul class="liste-taches">
+              <li>Schémas électroniques</li>
+              <li>Réalisation d'une platine de test</li>
+              <li>Programmation sous Arduino IDE</li>
+            </ul>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/SSL_oral.pdf">Support d'oral</a><span class="format">pdf</span></li>
+            </ul>
+            <p class="etiquettes">étiquettes : électronique · radio · arduino</p>
+          </details>
+          <p class="horodatage"><a href="#annee-non-date">non daté</a> · <a href="#cat-projets">projets &amp; réalisations</a> · 1 pdf</p>
+        </article>
+
+        <article class="article cat-competences annee-non-date">
+          <h1 class="titre-article">Compétences BUT GEII — rapport d'activité</h1>
+          <p class="extrait">Rapports d'activité par compétence du BUT GEII : concevoir, manager, intégrer, maintenir, vérifier.</p>
+          <details class="suite">
+            <summary>lire la suite...</summary>
+            <h2 class="sous-titre">Documents</h2>
+            <ul class="liste-pdf">
+              <li><a href="pdfs/C1.pdf">Concevoir C1</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/C2.pdf">Concevoir C2</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/C3.pdf">Concevoir C3</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/G1.pdf">Manager G1</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/G2.pdf">Manager G2</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/I11.pdf">Intégrer I11</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/M1.pdf">Maintenance M1</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/M2.pdf">Maintenance M2</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/V1.pdf">Vérifier V1</a><span class="format">pdf</span></li>
+              <li><a href="pdfs/V2.pdf">Vérifier V2</a><span class="format">pdf</span></li>
+            </ul>
+          </details>
+          <p class="horodatage"><a href="#annee-non-date">non daté</a> · <a href="#cat-competences">compétences but geii</a> · 10 pdf</p>
+        </article>
+
+      </section>
+    </main>
+
+
+    <!-- ===== BARRE LATÉRALE : présentation, catégories, archives ===== -->
+    <!-- Penser à mettre à jour les nombres entre parenthèses quand on ajoute un document -->
+    <aside class="barre-laterale">
+      <section class="bloc-lateral">
+        <h2 class="titre-lateral">clément noël</h2>
+        <p class="presentation-courte">
+          automaticien, étudiant en master génie industriel à l'insset.
+          conception et informatique industrielles, électronique, impression 3d.
         </p>
-    </section>
+      </section>
 
-    <!-- ========== PIED DE PAGE ========== -->
-    <footer class="pied-de-page">
-        © 2026 - Clément Noël - v2.4
-    </footer>
+      <section class="bloc-lateral">
+        <h2 class="titre-lateral">catégories</h2>
+        <ul class="liste-laterale">
+          <li><a href="#cat-stages">stages &amp; expériences</a> <span class="compteur">(4)</span></li>
+          <li><a href="#cat-projets">projets &amp; réalisations</a> <span class="compteur">(3)</span></li>
+          <li><a href="#cat-sae">sae but geii</a> <span class="compteur">(2)</span></li>
+          <li><a href="#cat-competences">compétences but geii</a> <span class="compteur">(1)</span></li>
+        </ul>
+      </section>
 
-</main>
+      <section class="bloc-lateral">
+        <h2 class="titre-lateral">archives</h2>
+        <ul class="liste-laterale">
+          <li><a href="#annee-2026">2026</a> <span class="compteur">(1)</span></li>
+          <li><a href="#annee-2025">2025</a> <span class="compteur">(3)</span></li>
+          <li><a href="#annee-2024">2024</a> <span class="compteur">(1)</span></li>
+          <li><a href="#annee-2023">2023</a> <span class="compteur">(2)</span></li>
+          <li><a href="#annee-2022">2022</a> <span class="compteur">(1)</span></li>
+          <li><a href="#annee-non-date">non daté</a> <span class="compteur">(2)</span></li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied-de-page">
+    <p>© 2026 clément noël</p>
+    <p>tous droits réservés</p>
+  </footer>
+
 </body>
 </html>
