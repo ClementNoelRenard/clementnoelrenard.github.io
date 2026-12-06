@@ -1,0 +1,4 @@
+# Configuration GitHub Pages (Jekyll)
+# Fichiers du depot a ne pas publier sur le site
+exclude:
+  - CLAUDE.md

@@ -1,0 +1,115 @@
+# CLAUDE.md — suivi du site clementnoelrenard.github.io
+
+À lire en premier à chaque session. Il évite de relire tout le dépôt :
+ce fichier décrit l'état du site, et seul le passage à modifier doit être relu.
+**Après chaque modification, mettre à jour l'inventaire et le journal ci-dessous.**
+
+## Contexte
+
+- Site perso de Clément Noël, hébergé sur GitHub Pages (https://clementnoelrenard.github.io/),
+  copie sur Codeberg Pages (https://clementnoelrenard.codeberg.page/).
+- Clément maîtrise le HTML, pas la programmation : **pas de JavaScript**, code simple,
+  commenté, classes CSS en français, HTML et CSS séparés.
+- Préférences de mise en page : style blog minimaliste inspiré de spurint.org (version « bleue »
+  d'origine, pas la charte rouge/grise de spurint), fond spatial `images/fond.jpg`, textes de
+  présentation justifiés, photo à droite du texte « à propos » sans recadrage.
+- Les fichiers du dépôt sont en fins de ligne **CRLF** (Windows) : garder ce format en réécrivant.
+- Pas d'accès git depuis Claude : Clément fait lui-même commit et push.
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Tout le site, sur une seule page (mode d'emploi en commentaire en haut du fichier) |
+| `style.css` | Feuille de style unique, 13 sections numérotées |
+| `images/fond.jpg` | Fond d'écran (version allégée de `fond.png`) |
+| `images/MOI3.jpg` | Photo de la page « à propos » (600 px de large) |
+| `pdfs/` | Tous les PDF liés depuis `index.html` |
+| `N-1/` | Ancien site v2.4 (archive, non lié) |
+| `google92c11e45ec470aff.html` | Vérification Google Search Console : **ne pas supprimer** |
+| `_config.yml` | Exclut `CLAUDE.md` du site publié par GitHub Pages (Jekyll) |
+| `README.md` | Note de Clément (arborescence v2.4, liens) |
+
+### Plan de `index.html` (de haut en bas)
+
+1. Commentaire « MODE D'EMPLOI »
+2. En-tête `.entete` : nom + navigation (documents, à propos, ressources, cv)
+3. `<section id="a-propos" class="vue-page">` : présentation, photo, profil, projet pro, CV, contact
+4. `<section id="ressources" class="vue-page">` : Codeberg, GitHub, European Alternatives, DistroWatch
+5. `<section id="documents" class="flux">` : bandeaux de filtre `.bandeau-filtre`, puis les `<article>` par année
+6. `<aside class="barre-laterale">` : présentation courte, catégories (compteurs), archives (compteurs)
+7. Pied de page
+
+### Sections de `style.css`
+
+1 couleurs (thème sombre) · 2 fond d'écran (voile `0.15 / 0.50`) · 3 base · 4 en-tête ·
+5 mise en page (grille contenu + barre latérale) · 6 liste des documents et `<details>` ·
+7 page document · 8 à propos (photo) · 9 ressources · 10 barre latérale · 11 pied de page ·
+**12 vues et filtres** (`:target` + `:has`, une ligne par catégorie/année) · 13 écrans étroits (≤ 760 px).
+
+## Fonctionnement sans JavaScript
+
+- Un lien `#annee-2025` cible le bandeau `id="annee-2025"` ; la section 12 du CSS masque les
+  `.article` qui n'ont pas la classe `annee-2025`. Idem pour `cat-...`, `#a-propos`, `#ressources`.
+- « lire la suite... » = balise `<details class="suite">`.
+- Chaque `<article>` porte **deux classes** : une catégorie et une année.
+- Nouvelle année ou catégorie = 3 ajouts : lien dans la barre latérale, bandeau de filtre, ligne
+  dans la section 12 du CSS.
+
+## Inventaire des documents (ordre d'affichage)
+
+| # | Titre | Classes | PDF (dans `pdfs/`) |
+|---|---|---|---|
+| 1 | Rapport d'alternance 2026 — VLM Robotics | cat-stages annee-2026 | clement_rapport_de_1_quart_alternance_2026_vlm.pdf |
+| 2 | Compte rendu d'alternance 2026 — INEO Aquitaine | cat-stages annee-2026 | CN_R_2026, CN_P_2026 |
+| 3 | Support rapport de stage 2025 — INEO Aquitaine | cat-stages annee-2025 | CN_R_2024, CN_P_2024 |
+| 4 | PTUT — Cave à vin | cat-projets annee-2025 | cave_a_vin |
+| 5 | SAE S4 — MUGOCHAUD | cat-sae annee-2025 | SAE_S4, C4_DDC, C4_DDF |
+| 6 | Support rapport de stage 2024 — ISP Aquitaine | cat-stages annee-2024 | CN_P_2023, CN_R_2023 |
+| 7 | Projet BTS CRSA — Support de rapport 2023 | cat-projets annee-2023 | CN_P_CRSA |
+| 8 | SAE S3 — Robot SUMO | cat-sae annee-2023 | RMS-CDC v4.1 (lien `RMS-CDC%20v4.1.pdf`), Groupe43_RMS_DDC, RMS_DDF_EQ43 |
+| 9 | Support rapport de stage 2022 — Lacose Emballage | cat-stages annee-2022 | CN_P_lacosse |
+| 10 | PTUT — SSL, Antenne LoRa | cat-projets annee-non-date | SSL_oral |
+| 11 | Compétences BUT GEII — rapport d'activité | cat-competences annee-non-date | C1, C2, C3, G1, G2, I11, M1, M2, V1, V2 |
+
+Compteurs actuels de la barre latérale : stages 5 · projets 3 · sae 2 · compétences 1 —
+2026 : 2 · 2025 : 3 · 2024 : 1 · 2023 : 2 · 2022 : 1 · non daté : 2.
+
+## Vérification rapide (sans tout relire)
+
+Après une modification de `index.html`, ce script compare les compteurs de la barre latérale
+aux documents réels, et les liens PDF aux fichiers présents :
+
+```python
+import re, os
+from collections import Counter
+s = open("index.html", encoding="utf-8").read()
+arts = [a for a in re.findall(r'<article class="article ([^"]+)">', s) if "..." not in a]
+c = Counter(x for a in arts for x in a.split())
+for k, v in re.findall(r'href="#((?:cat|annee)-[\w-]+)">[^<]*</a> <span class="compteur">\((\d+)\)', s):
+    print(k, v, c[k], "OK" if c[k] == int(v) else "ECART")
+liens = {l.replace("%20", " ") for l in re.findall(r'href="pdfs/([^"]+)"', s)}
+print("Liens PDF sans fichier :", sorted(liens - set(os.listdir("pdfs"))) or "aucun")
+print("PDF non liés :", sorted(set(os.listdir("pdfs")) - liens) or "aucun")
+```
+
+## Points en suspens
+
+- `pdfs/competence.pdf` n'est lié nulle part (doublon possible des PDF de compétences ?).
+- `images/fond.png` et `images/25.png` (2,8 Mo chacun, même taille) ne sont plus utilisés.
+  Les autres images (`STAGE_INEO.png`, `SAE_S3.png`…) servaient à l'ancien site `N-1/`.
+- Rapport VLM (PDF) : contient encore des passages à compléter (« Prénom NOM » dans les
+  remerciements, « À compléter » en 1.1, noms des tuteurs incomplets en page de garde).
+- La page « à propos » parle de « Master Génie Industriel, option Conception Électronique » ;
+  le rapport VLM parle de « Master SETIA ». À harmoniser si Clément le souhaite.
+- `CLAUDE.md` reste lisible sur Codeberg Pages (pas de Jekyll là-bas) : il ne contient rien de sensible.
+
+## Journal des modifications
+
+- **2026-11-18** — Refonte complète (contenu de l'ancien site v2.4, mise en page façon blog).
+- **2026-11-19** — Version sans JavaScript (filtres en CSS `:target` + `:has`, `<details>`),
+  retour au thème bleu d'origine, années : SAE S3 2023, SAE S4 2025, PTUT cave à vin 2025.
+  Ajout du fond `images/fond.jpg` et de la photo `images/MOI3.jpg`.
+- **2026-12-06** — Création de `CLAUDE.md` et `_config.yml`. Ajout du rapport d'alternance VLM
+  Robotics (document n° 1, compteurs stages 4→5 et 2026 1→2). Correction de deux liens PDF
+  cassés : `C4_DDDC.pdf` → `C4_DDC.pdf` (SAE S4), `RMS_CDC_v4.1.pdf` → `RMS-CDC%20v4.1.pdf` (SAE S3).
