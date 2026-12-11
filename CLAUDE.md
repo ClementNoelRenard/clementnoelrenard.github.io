@@ -6,15 +6,20 @@ ce fichier décrit l'état du site, et seul le passage à modifier doit être re
 
 ## Contexte
 
-- Site perso de Clément Noël, hébergé sur GitHub Pages (https://clementnoelrenard.github.io/),
-  copie sur Codeberg Pages (https://clementnoelrenard.codeberg.page/).
+- Site perso de Clément Noël, hébergé sur GitHub Pages (https://clementnoelrenard.github.io/).
+  L'ancienne copie sur Codeberg Pages a été supprimée le 2026-12-11 : elle faisait doublon et
+  empêchait Google d'indexer la version GitHub. **Ne pas republier le site ailleurs.**
+  Le compte Codeberg existe toujours (dépôt `station_meteo`), le lien « ressources » reste valable.
 - Clément maîtrise le HTML, pas la programmation : **pas de JavaScript**, code simple,
   commenté, classes CSS en français, HTML et CSS séparés.
 - Préférences de mise en page : style blog minimaliste inspiré de spurint.org (version « bleue »
   d'origine, pas la charte rouge/grise de spurint), fond spatial `images/fond.jpg`, textes de
   présentation justifiés, photo à droite du texte « à propos » sans recadrage.
-- Les fichiers du dépôt sont en fins de ligne **CRLF** (Windows) : garder ce format en réécrivant.
-- Pas d'accès git depuis Claude : Clément fait lui-même commit et push.
+- Fins de ligne : **LF** dans le dépôt GitHub (vérifié le 2026-12-11) ; les copies sur
+  l'ordinateur de Clément peuvent être en CRLF. Garder le format du fichier qu'on réécrit.
+- Claude ne peut pas pousser avec git. Sur demande, il dépose les fichiers via l'interface web
+  de GitHub (« Add file > Upload files ») dans Edge avec l'extension Claude ; sinon Clément fait
+  lui-même commit et push.
 
 ## Fichiers
 
@@ -27,6 +32,8 @@ ce fichier décrit l'état du site, et seul le passage à modifier doit être re
 | `pdfs/` | Tous les PDF liés depuis `index.html` |
 | `N-1/` | Ancien site v2.4 (archive, non lié) |
 | `google92c11e45ec470aff.html` | Vérification Google Search Console : **ne pas supprimer** |
+| `sitemap.xml` | Plan du site pour Google (une seule URL : la page d'accueil) |
+| `robots.txt` | Autorise l'exploration et indique l'adresse du sitemap |
 | `_config.yml` | Exclut `CLAUDE.md` du site publié par GitHub Pages (Jekyll) |
 | `README.md` | Note de Clément (arborescence v2.4, liens) |
 
@@ -102,7 +109,9 @@ print("PDF non liés :", sorted(set(os.listdir("pdfs")) - liens) or "aucun")
   remerciements, « À compléter » en 1.1, noms des tuteurs incomplets en page de garde).
 - La page « à propos » parle de « Master Génie Industriel, option Conception Électronique » ;
   le rapport VLM parle de « Master SETIA ». À harmoniser si Clément le souhaite.
-- `CLAUDE.md` reste lisible sur Codeberg Pages (pas de Jekyll là-bas) : il ne contient rien de sensible.
+- La meta description (`<head>`) présente encore Clément comme « étudiant en Master Génie
+  Industriel » : à mettre à jour selon sa situation actuelle (texte à valider avec lui).
+- Référencement : garder dans le `<head>` la balise `<link rel="canonical" href="https://clementnoelrenard.github.io/">`.
 
 ## Journal des modifications
 
@@ -113,3 +122,6 @@ print("PDF non liés :", sorted(set(os.listdir("pdfs")) - liens) or "aucun")
 - **2026-12-06** — Création de `CLAUDE.md` et `_config.yml`. Ajout du rapport d'alternance VLM
   Robotics (document n° 1, compteurs stages 4→5 et 2026 1→2). Correction de deux liens PDF
   cassés : `C4_DDDC.pdf` → `C4_DDC.pdf` (SAE S4), `RMS_CDC_v4.1.pdf` → `RMS-CDC%20v4.1.pdf` (SAE S3).
+- **2026-12-11** — Référencement : la page d'accueil sortait de l'index Google à cause du doublon
+  sur Codeberg Pages (supprimé par Clément). Ajout de la balise canonical dans `index.html`,
+  création de `sitemap.xml` et `robots.txt`.
