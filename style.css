@@ -79,6 +79,15 @@ a:focus-visible { outline: 2px solid var(--lien); outline-offset: 2px; }
 }
 .nom-site:hover { color: var(--lien); }
 
+/* Le nom du site est dans un <h1> : on annule le style par défaut du h1
+   pour garder exactement la même apparence (taille gérée par .nom-site) */
+.titre-site {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 .navigation ul {
   list-style: none;
   margin: 0;

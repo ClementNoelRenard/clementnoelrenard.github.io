@@ -48,7 +48,9 @@
 
   <!-- ===== EN-TÊTE : nom du site + navigation ===== -->
   <header class="entete">
-    <a class="nom-site" href="#documents">clément noël</a>
+    <!-- Titre principal : un seul titre h1 par page (recommandé par Google et Bing).
+         Les titres des documents sont en h2, leurs sous-titres en h3. -->
+    <h1 class="titre-site"><a class="nom-site" href="#documents">clément noël</a></h1>
     <nav class="navigation" aria-label="Navigation principale">
       <ul>
         <li><a href="#documents" class="nav-documents">documents</a></li>
@@ -67,7 +69,7 @@
            PAGE « À PROPOS » (visible seulement quand l'adresse finit par #a-propos)
            ============================================================= -->
       <section id="a-propos" class="vue-page page-document">
-        <h1 class="titre-article">À propos</h1>
+        <h2 class="titre-article">À propos</h2>
 
         <div class="a-propos-haut">
           <div class="a-propos-texte texte-justifie">
@@ -80,7 +82,7 @@
           <img class="photo-profil" src="images/MOI3.jpg" alt="Photo de Clément Noël">
         </div>
 
-        <h2 class="sous-titre">Profil</h2>
+        <h3 class="sous-titre">Profil</h3>
         <div class="texte-justifie">
           <p>Double diplômé dans des filières à forte valeur ajoutée des domaines industriels, j'ai des
           compétences en généralités, automatisme, électricité, informatique industrielle, électronique et
@@ -90,7 +92,7 @@
           J'approfondis mes compétences par la veille technologique et la participation à des projets open source.</p>
         </div>
 
-        <h2 class="sous-titre">Projet professionnel</h2>
+        <h3 class="sous-titre">Projet professionnel</h3>
         <p class="texte-justifie">Encore indécis entre un doctorat, pour la recherche et l'enseignement, et une
         carrière d'officier dans l'Armée de Terre (génie électrique). Dans les deux cas, l'objectif est le même :
         servir mon pays.</p>
@@ -108,7 +110,7 @@
            PAGE « RESSOURCES » (visible seulement avec #ressources)
            ============================================================= -->
       <section id="ressources" class="vue-page page-document">
-        <h1 class="titre-article">Ressources</h1>
+        <h2 class="titre-article">Ressources</h2>
         <p class="texte-justifie">Mes dépôts de code et quelques liens que j'utilise souvent.</p>
 
         <ul class="liste-ressources">
@@ -155,11 +157,11 @@
         <!-- ===== 2026 ===== -->
 
         <article class="article cat-stages annee-2026">
-          <h1 class="titre-article">Rapport d'1/4 d'alternance 2026 — VLM Robotics</h1>
+          <h2 class="titre-article">Rapport d'1/4 d'alternance 2026 — VLM Robotics</h2>
           <p class="extrait">Master SETIA, septembre à novembre 2026 : conception de l'IHM WinCC Unified d'une cellule robotisée de quatre robots (Yaskawa, KUKA KR500, Autonox et robot mobile Comau Racer 7) qui travaillent seuls, par deux ou tous ensemble.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Analyse des documents de la cellule et relevé des incohérences</li>
               <li>Règles d'affichage des modes de fonctionnement et maquettes, validées avec le tuteur</li>
@@ -168,7 +170,7 @@
               <li>Custom Web Controls WinCC Unified : bandeau d'état et vues VNC en 1, 2 ou 4 cases</li>
               <li>Essais sur banc de test et diagnostic réseau</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/clement_rapport_de_1_quart_alternance_2026_vlm.pdf">Rapport d'alternance (septembre à novembre 2026)</a><span class="format">pdf</span></li>
             </ul>
@@ -178,11 +180,11 @@
         </article>
 
         <article class="article cat-stages annee-2026">
-          <h1 class="titre-article">Compte rendu d'alternance 2026 — INEO Aquitaine</h1>
+          <h2 class="titre-article">Compte rendu d'alternance 2026 — INEO Aquitaine</h2>
           <p class="extrait">Rétrofit d'une baie de test informatique obsolète, avec obligation de non-régression par rapport à l'installation d'origine.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Mise à jour des programmes Siemens sous TIA Portal</li>
               <li>Correction d'erreurs de câblage</li>
@@ -190,7 +192,7 @@
               <li>Restauration de la supervision Ignition et de sa base MySQL</li>
               <li>Validation par comparaison des journaux de test</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/CN_R_2026.pdf">Compte rendu</a><span class="format">pdf</span></li>
               <li><a href="pdfs/CN_P_2026.pdf">Support de rapport</a><span class="format">pdf</span></li>
@@ -204,18 +206,18 @@
         <!-- ===== 2025 ===== -->
 
         <article class="article cat-stages annee-2025">
-          <h1 class="titre-article">Support rapport de stage 2025 — INEO Aquitaine</h1>
+          <h2 class="titre-article">Support rapport de stage 2025 — INEO Aquitaine</h2>
           <p class="extrait">Remplacement d'IHM Magelis obsolètes par des écrans Harmony.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Analyse des anciennes interfaces et recueil des besoins</li>
               <li>Conception sous EcoStruxure Operator Terminal Expert</li>
               <li>Portage des variables et gestion des alarmes par script</li>
               <li>Simulation sur platine de test</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/CN_R_2024.pdf">Compte rendu</a><span class="format">pdf</span></li>
               <li><a href="pdfs/CN_P_2024.pdf">Support de rapport</a><span class="format">pdf</span></li>
@@ -226,11 +228,11 @@
         </article>
 
         <article class="article cat-projets annee-2025">
-          <h1 class="titre-article">PTUT — Cave à vin</h1>
+          <h2 class="titre-article">PTUT — Cave à vin</h2>
           <p class="extrait">Régulation d'une enceinte climatique : température stabilisée jusqu'à 5 °C et humidité à 70 %, consignes réglables depuis l'automate Siemens.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Mise à jour du programme sous TIA Portal</li>
               <li>Régulation PID</li>
@@ -238,7 +240,7 @@
               <li>Remplacement de l'étage de puissance à MOSFET</li>
               <li>Transfert de la platine dans une nouvelle armoire</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/cave_a_vin.pdf">Dossier</a><span class="format">pdf</span></li>
             </ul>
@@ -248,17 +250,17 @@
         </article>
 
         <article class="article cat-sae annee-2025">
-          <h1 class="titre-article">SAE S4 — MUGOCHAUD</h1>
+          <h2 class="titre-article">SAE S4 — MUGOCHAUD</h2>
           <p class="extrait">Système qui chauffe un mug et maintient sa température de consigne, de la conception jusqu'à la procédure de maintenance.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Dossier de conception et Grafcet</li>
               <li>Câblage d'armoire et programmation Siemens en LADDER</li>
               <li>Tests et rédaction de la procédure de maintenance</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/SAE_S4.pdf">Rapport</a><span class="format">pdf</span></li>
               <li><a href="pdfs/C4_DDC.pdf">Dossier de conception</a><span class="format">pdf</span></li>
@@ -273,18 +275,18 @@
         <!-- ===== 2024 ===== -->
 
         <article class="article cat-stages annee-2024">
-          <h1 class="titre-article">Support rapport de stage 2024 — ISP Aquitaine</h1>
+          <h2 class="titre-article">Support rapport de stage 2024 — ISP Aquitaine</h2>
           <p class="extrait">Supervision de type SCADA reliant un automate Siemens à Excel via OPC UA, et participation à l'intégration d'une cellule robotique ABB.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Configuration du serveur OPC UA (réseau, authentification)</li>
               <li>Interface de supervision en VBA</li>
               <li>Aménagement d'une platine de test</li>
               <li>Intégration de la cellule robotique ABB</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/CN_P_2023.pdf">Support de rapport</a><span class="format">pdf</span></li>
               <li><a href="pdfs/CN_R_2023.pdf">Compte rendu</a><span class="format">pdf</span></li>
@@ -298,16 +300,16 @@
         <!-- ===== 2023 ===== -->
 
         <article class="article cat-projets annee-2023">
-          <h1 class="titre-article">Projet BTS CRSA — Support de rapport 2023</h1>
+          <h2 class="titre-article">Projet BTS CRSA — Support de rapport 2023</h2>
           <p class="extrait">Restauration complète d'une machine de découpe de bois, jusqu'à sa remise en production.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Gestion de projet : électricité, mécanique, pneumatique, programmation</li>
               <li>Mise aux normes de la machine</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/CN_P_CRSA.pdf">Support de rapport</a><span class="format">pdf</span></li>
             </ul>
@@ -317,17 +319,17 @@
         </article>
 
         <article class="article cat-sae annee-2023">
-          <h1 class="titre-article">SAE S3 — Robot SUMO</h1>
+          <h2 class="titre-article">SAE S3 — Robot SUMO</h2>
           <p class="extrait">Conception d'un robot autonome mini-sumo pour un tournoi national.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Choix et implantation des capteurs de détection (VL53L0X)</li>
               <li>Schémas électriques</li>
               <li>Code des capteurs</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/RMS-CDC%20v4.1.pdf">Cahier des charges</a><span class="format">pdf</span></li>
               <li><a href="pdfs/Groupe43_RMS_DDC.pdf">Dossier de conception détaillée</a><span class="format">pdf</span></li>
@@ -342,11 +344,11 @@
         <!-- ===== 2022 ===== -->
 
         <article class="article cat-stages annee-2022">
-          <h1 class="titre-article">Support rapport de stage 2022 — Lacose Emballage</h1>
+          <h2 class="titre-article">Support rapport de stage 2022 — Lacose Emballage</h2>
           <p class="extrait">Support de rapport du stage effectué chez Lacose Emballage.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/CN_P_lacosse.pdf">Support de rapport</a><span class="format">pdf</span></li>
             </ul>
@@ -358,17 +360,17 @@
         <!-- ===== NON DATÉS ===== -->
 
         <article class="article cat-projets annee-non-date">
-          <h1 class="titre-article">PTUT — SSL, Antenne LoRa</h1>
+          <h2 class="titre-article">PTUT — SSL, Antenne LoRa</h2>
           <p class="extrait">Étude d'une liaison radio entre un émetteur et un récepteur à base de modules NRF24L01.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Réalisations</h2>
+            <h3 class="sous-titre">Réalisations</h3>
             <ul class="liste-taches">
               <li>Schémas électroniques</li>
               <li>Réalisation d'une platine de test</li>
               <li>Programmation sous Arduino IDE</li>
             </ul>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/SSL_oral.pdf">Support d'oral</a><span class="format">pdf</span></li>
             </ul>
@@ -378,11 +380,11 @@
         </article>
 
         <article class="article cat-competences annee-non-date">
-          <h1 class="titre-article">Compétences BUT GEII — rapport d'activité</h1>
+          <h2 class="titre-article">Compétences BUT GEII — rapport d'activité</h2>
           <p class="extrait">Rapports d'activité par compétence du BUT GEII : concevoir, manager, intégrer, maintenir, vérifier.</p>
           <details class="suite">
             <summary>lire la suite...</summary>
-            <h2 class="sous-titre">Documents</h2>
+            <h3 class="sous-titre">Documents</h3>
             <ul class="liste-pdf">
               <li><a href="pdfs/C1.pdf">Concevoir C1</a><span class="format">pdf</span></li>
               <li><a href="pdfs/C2.pdf">Concevoir C2</a><span class="format">pdf</span></li>

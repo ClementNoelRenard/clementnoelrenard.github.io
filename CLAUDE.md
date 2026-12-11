@@ -34,6 +34,7 @@ ce fichier décrit l'état du site, et seul le passage à modifier doit être re
 | `google92c11e45ec470aff.html` | Vérification Google Search Console : **ne pas supprimer** |
 | `sitemap.xml` | Plan du site pour Google (une seule URL : la page d'accueil) |
 | `robots.txt` | Autorise l'exploration et indique l'adresse du sitemap |
+| `b602fc33032d5bfb6e7d5ba93ae87550.txt` | Clé IndexNow (Bing, Yandex…) : **ne pas supprimer ni modifier** |
 | `_config.yml` | Exclut `CLAUDE.md` du site publié par GitHub Pages (Jekyll) |
 | `README.md` | Note de Clément (arborescence v2.4, liens) |
 
@@ -60,6 +61,11 @@ ce fichier décrit l'état du site, et seul le passage à modifier doit être re
   `.article` qui n'ont pas la classe `annee-2025`. Idem pour `cat-...`, `#a-propos`, `#ressources`.
 - « lire la suite... » = balise `<details class="suite">`.
 - Chaque `<article>` porte **deux classes** : une catégorie et une année.
+- Titres : **un seul `<h1>`** sur la page (le nom du site, classe `.titre-site` qui annule le style
+  par défaut du h1). Titres de documents et des pages « à propos » / « ressources » en
+  `<h2 class="titre-article">`, sous-titres (Réalisations, Documents, Profil…) en
+  `<h3 class="sous-titre">`, titres de la barre latérale en `<h2 class="titre-lateral">`.
+  Un nouveau document copié d'un bloc existant garde donc la bonne structure.
 - Nouvelle année ou catégorie = 3 ajouts : lien dans la barre latérale, bandeau de filtre, ligne
   dans la section 12 du CSS.
 
@@ -112,6 +118,12 @@ print("PDF non liés :", sorted(set(os.listdir("pdfs")) - liens) or "aucun")
 - La meta description (`<head>`) présente encore Clément comme « étudiant en Master Génie
   Industriel » : à mettre à jour selon sa situation actuelle (texte à valider avec lui).
 - Référencement : garder dans le `<head>` la balise `<link rel="canonical" href="https://clementnoelrenard.github.io/">`.
+- Après une mise à jour du site, prévenir Bing (IndexNow) en ouvrant dans le navigateur :
+  `https://www.bing.com/indexnow?url=https://clementnoelrenard.github.io/&key=b602fc33032d5bfb6e7d5ba93ae87550`
+  (page blanche = c'est bon). Pour un PDF nouveau, remplacer l'adresse après `url=`.
+- Bing « lien entrants » : le site manque de liens depuis d'autres sites (GitHub, LinkedIn, CV…).
+- Un nouveau PDF devrait avoir un titre dans ses propriétés (Word : Fichier > Informations >
+  Titre, avant l'export en PDF) : Bing signale les PDF sans titre.
 
 ## Journal des modifications
 
@@ -122,6 +134,14 @@ print("PDF non liés :", sorted(set(os.listdir("pdfs")) - liens) or "aucun")
 - **2026-12-06** — Création de `CLAUDE.md` et `_config.yml`. Ajout du rapport d'alternance VLM
   Robotics (document n° 1, compteurs stages 4→5 et 2026 1→2). Correction de deux liens PDF
   cassés : `C4_DDDC.pdf` → `C4_DDC.pdf` (SAE S4), `RMS_CDC_v4.1.pdf` → `RMS-CDC%20v4.1.pdf` (SAE S3).
-- **2026-12-11** — Référencement : la page d'accueil sortait de l'index Google à cause du doublon
-  sur Codeberg Pages (supprimé par Clément). Ajout de la balise canonical dans `index.html`,
-  création de `sitemap.xml` et `robots.txt`.
+- **2026-12-11** — Référencement : la page d'accueil n'est pas indexée (Search Console :
+  « Explorée, actuellement non indexée », Google l'avait découverte via la copie Codeberg).
+  Copie Codeberg Pages supprimée par Clément ; ajout de la balise canonical dans `index.html`,
+  création de `sitemap.xml` et `robots.txt`, sitemap déclaré et indexation demandée dans la
+  Search Console. Les 4 anciens « sitemaps » envoyés en mai 2025 (des pages HTML, en erreur)
+  ont été supprimés de la Search Console : seul `/sitemap.xml` reste déclaré.
+- **2026-12-11** — Bing Webmaster Tools : site codeberg.page retiré, anciens sitemaps supprimés,
+  `sitemap.xml` déclaré. Corrections des recommandations Bing : un seul `<h1>` (titres d'articles
+  h1→h2, sous-titres h2→h3, nom du site en h1, règle `.titre-site` dans la section 4 du CSS ;
+  rendu vérifié identique au pixel près), titre ajouté dans les propriétés de
+  `pdfs/clementnoel_CV_reseau.pdf` (contenu inchangé), mise en place d'IndexNow (fichier clé).
